@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Allee de von Karman - maquette Euler</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="simulation" aria-labelledby="main-title">
+        <header class="topbar">
+          <div>
+            <h1 id="main-title">Maquette eulerienne semi-lagrangienne</h1>
+            <p>Projection incompressible simplifiee pour visualiser un sillage autour d'un cylindre.</p>
+          </div>
+          <div class="readout" aria-label="Grandeurs numeriques">
+            <span id="reynolds-readout">Re visuel = 120</span>
+            <span id="divergence-readout">div max = 0.000</span>
+            <span id="pressure-readout">p max = 0.000</span>
+            <span id="drag-readout">F_D pression = 0.000</span>
+            <span id="lift-readout">F_L pression = 0.000</span>
+          </div>
+        </header>
+
+        <div class="canvas-shell">
+          <canvas id="flow-canvas" width="320" height="128"></canvas>
+        </div>
+      </section>
+
+      <aside class="controls" aria-label="Parametres de simulation">
+        <section class="control-group">
+          <h2>Simulation</h2>
+          <div class="button-row">
+            <button id="play-button" type="button">Pause</button>
+            <button id="reset-button" type="button">Reinitialiser</button>
+          </div>
+        </section>
+
+        <section class="control-group">
+          <h2>Parametres</h2>
+
+          <label class="field">
+            <span>Vitesse d'entree U</span>
+            <output id="speed-value">0.080</output>
+            <input id="speed-slider" type="range" min="0.030" max="0.140" step="0.005" value="0.080">
+          </label>
+
+          <label class="field">
+            <span>Reynolds visuel</span>
+            <output id="reynolds-value">120</output>
+            <input id="reynolds-slider" type="range" min="30" max="260" step="5" value="120">
+          </label>
+
+          <label class="field">
+            <span>Rayon de l'obstacle R</span>
+            <output id="radius-value">12</output>
+            <input id="radius-slider" type="range" min="7" max="18" step="1" value="12">
+          </label>
+
+          <label class="field">
+            <span>Iterations pression</span>
+            <output id="pressure-iterations-value">38</output>
+            <input id="pressure-iterations-slider" type="range" min="12" max="80" step="2" value="38">
+          </label>
+
+          <label class="field">
+            <span>Iterations par image</span>
+            <output id="steps-value">3</output>
+            <input id="steps-slider" type="range" min="1" max="10" step="1" value="3">
+          </label>
+        </section>
+
+        <section class="control-group">
+          <h2>Affichage</h2>
+          <label class="select-field">
+            <span>Champ visualise</span>
+            <select id="view-select">
+              <option value="smoke">Fumee advectee</option>
+              <option value="vorticity">Vorticite</option>
+              <option value="speed">Norme de la vitesse</option>
+              <option value="pressure">Pression de projection</option>
+              <option value="divergence">Divergence residuelle</option>
+            </select>
+          </label>
+          <label class="check-field">
+            <input id="vectors-check" type="checkbox" checked>
+            <span>Vecteurs de vitesse simplifies</span>
+          </label>
+          <label class="check-field">
+            <input id="smoke-check" type="checkbox" checked>
+            <span>Injection de fumee en entree</span>
+          </label>
+          <label class="check-field">
+            <input id="pressure-forces-check" type="checkbox" checked>
+            <span>Forces de pression sur l'obstacle</span>
+          </label>
+          <p class="hint">
+            La methode suit les quantites a rebours dans le champ de vitesse,
+            puis corrige localement la divergence avec une sur-relaxation
+            inspiree du support de Matthias Muller. Les champs sont colores
+            avec une palette arc-en-ciel recalibree sur les variations visibles.
+            Les forces NE, NW, SE et SW somment une pression de contact positive
+            par quadrant.
+          </p>
+        </section>
+
+        <section class="notes">
+          <h2>Lecture pedagogique</h2>
+          <p>
+            Cette maquette illustre une approche eulerienne : les grandeurs sont
+            stockees sur une grille fixe et transportees par advection
+            semi-lagrangienne.
+          </p>
+          <p>
+            La pression affichee est la pression numerique de projection. Elle
+            sert a rendre le champ de vitesse approximativement incompressible
+            et fournit une premiere estimation qualitative de la trainee.
+          </p>
+        </section>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
